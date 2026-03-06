@@ -1,6 +1,6 @@
-variable "instance_name" {
-  description = "Name of the Lightsail instance (must be unique per region)"
-  type        = string
+variable "context" {
+  description = "CloudPosse label context passed from root module"
+  type        = any
 }
 
 variable "blueprint_id" {
@@ -20,8 +20,8 @@ variable "availability_zone" {
   type        = string
 }
 
-variable "tags" {
-  description = "Tags to apply to all resources"
-  type        = map(string)
-  default     = {}
+variable "tailscale_auth_key" {
+  description = "Tailscale auth key for joining the tailnet. Generate at https://login.tailscale.com/admin/settings/keys"
+  type        = string
+  sensitive   = true
 }

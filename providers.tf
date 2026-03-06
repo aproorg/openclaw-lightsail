@@ -10,10 +10,15 @@ terraform {
       source  = "hashicorp/time"
       version = "~> 0.11"
     }
+    null = {
+      source  = "hashicorp/null"
+      version = "~> 3.0"
+    }
   }
 }
 
 provider "aws" {
-  region  = var.region
-  profile = var.aws_profile
+  region              = var.region
+  profile             = var.aws_profile
+  allowed_account_ids = [var.aws_account_id]
 }

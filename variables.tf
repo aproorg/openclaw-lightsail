@@ -10,10 +10,30 @@ variable "aws_profile" {
   default     = "apro-datalake-sandbox"
 }
 
-variable "instance_name" {
-  description = "Name of the OpenClaw Lightsail instance"
+variable "aws_account_id" {
+  description = "AWS account ID — provider will refuse to operate on any other account"
+  type        = string
+  default     = "515966504419"
+}
+
+# --- CloudPosse label inputs ---
+
+variable "namespace" {
+  description = "Namespace (e.g., organization abbreviation) for globally unique names"
   type        = string
 }
+
+variable "environment" {
+  description = "Environment (e.g., sandbox, prod)"
+  type        = string
+}
+
+variable "name" {
+  description = "Application name (e.g., openclaw)"
+  type        = string
+}
+
+# --- Module-specific inputs ---
 
 variable "availability_zone" {
   description = "Availability zone for the instance"
@@ -27,8 +47,8 @@ variable "bundle_id" {
   default     = "medium_3_0"
 }
 
-variable "tags" {
-  description = "Tags to apply to all resources"
-  type        = map(string)
-  default     = {}
+variable "tailscale_auth_key" {
+  description = "Tailscale auth key for joining the tailnet"
+  type        = string
+  sensitive   = true
 }
